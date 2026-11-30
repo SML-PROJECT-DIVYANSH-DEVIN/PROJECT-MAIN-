@@ -319,14 +319,6 @@ class FullAIIntelligencePipeline:
     def __init__(self):
         self.model = None
         self.model_path = None
-        self.vehicle_model = None
-        self.vehicle_model_path = None
-        self.vehicle_model_m = None
-        self.vehicle_model_m_path = None
-        self.vehicle_model_s = None
-        self.vehicle_model_s_path = None
-        self.ambulance_model = None
-        self.ambulance_model_path = None
         self.reader = None
         self.zero_dce = None
         self.trocr_processor = None
@@ -352,10 +344,6 @@ class FullAIIntelligencePipeline:
                 return os.path.abspath(c)
         print("[AI Pipeline] Note: best.pt plate model not found.")
         return None
-
-    def _find_vehicle_checkpoints(self) -> Dict[str, Optional[str]]:
-        # YOLO m and s models are halted; pipeline exclusively uses best.pt for detection
-        return {"m": None, "s": None, "ambulance": None}
 
     AMBULANCE_KEYWORDS = [
         "AMBULANCE", "ECNALUBMA", "EMERGENCY", "HOSPITAL", "TRAUMA", "RED CROSS", "108", "102"
@@ -492,16 +480,6 @@ class FullAIIntelligencePipeline:
                 print(f"[AI Pipeline Warning] Failed to load YOLO from {self.model_path}: {e}")
                 self.model = None
 
-        # YOLO m and s models are halted; pipeline exclusively uses best.pt
-        self.vehicle_model_m = None
-        self.vehicle_model_m_path = None
-        self.vehicle_model_s = None
-        self.vehicle_model_s_path = None
-        self.ambulance_model = None
-        self.ambulance_model_path = None
-        self.vehicle_model = None
-        self.vehicle_model_path = None
-
         app_dir = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
         root_dir = os.path.dirname(app_dir)
 
@@ -551,9 +529,6 @@ class FullAIIntelligencePipeline:
             "architecture": "YOLOv8-ANPR-Custom",
             "plate_class_id": 80,
             "classes": self.classes or {80: "number_plate"},
-            "ambulance_model_active": False,
-            "yolo11m_active": False,
-            "yolo11s_active": False,
             "zero_dce_active": self.zero_dce is not None,
             "trocr_active": self.trocr_model is not None,
             "ocr_engine": "Microsoft TrOCR + Zero-DCE",

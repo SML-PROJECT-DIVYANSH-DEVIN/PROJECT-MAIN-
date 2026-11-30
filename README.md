@@ -9,7 +9,7 @@
   <p>
     <img src="https://img.shields.io/badge/Frontend-React%2019%20%7C%20TypeScript%20%7C%20Vite%208-0ea5e9?style=for-the-badge" alt="Frontend Stack" />
     <img src="https://img.shields.io/badge/Backend-FastAPI%20%7C%20SQLAlchemy%20%7C%20WebSockets-10b981?style=for-the-badge" alt="Backend Stack" />
-    <img src="https://img.shields.io/badge/Vision-YOLO%20%7C%20Zero--DCE%20%7C%20Indian%20ANPR-f59e0b?style=for-the-badge" alt="AI Stack" />
+    <img src="https://img.shields.io/badge/Vision-YOLOv8%20%7C%20Zero--DCE%20%7C%20Indian%20ANPR-f59e0b?style=for-the-badge" alt="AI Stack" />
     <img src="https://img.shields.io/badge/GIS%20%26%203D-Leaflet%20%7C%20Three.js%20%7C%20Recharts-6366f1?style=for-the-badge" alt="Visualization Stack" />
   </p>
 </div>
@@ -98,7 +98,7 @@ flowchart LR
 
     subgraph AI["Computer Vision & 4-Pillar AI Engine"]
         DCE["Zero-DCE Low-Light\nEnhancement (zero_dce.pth)"]
-        YOLO["YOLO Vehicle & Plate\nDetection (best.pt / yolo11m / yolo11s)"]
+        YOLO["YOLOv8s Vehicle & Plate\nDetection (best.pt)"]
         OCR["ANPR + Bayesian Indian\nSyntax Rectifier (O<->0, 8<->B)"]
         Speed["Speed-Trap & Cloned\nPlate Anomaly Engine"]
     end
@@ -177,9 +177,7 @@ flowchart LR
 │   ├── DECISIONS.md              # Architectural Decision Records (ADRs 001–005)
 │   ├── TRACEABILITY.md           # Full requirements traceability matrix
 │   └── screenshots/              # Verified live UI captures
-├── best.pt                       # Custom trained YOLO plate/vehicle weights
-├── yolo11m.pt                    # YOLO11 medium model weights
-└── yolo11s.pt                    # YOLO11 small model weights
+└── best.pt                       # Fine-tuned YOLOv8s plate/vehicle weights (active, 81 classes)
 ```
 
 ---
@@ -233,5 +231,5 @@ python ai_pipeline/benchmark_test.py
 
 | Contributor | GitHub | Core Ownership |
 | :--- | :--- | :--- |
-| **Divyansh Somani** | [@somanidivyansh2007-design](https://github.com/somanidivyansh2007-design) | React 19 + TypeScript Frontend, 3D/GIS UI, Standalone AI Pipeline & YOLO11 Weights |
+| **Divyansh Somani** | [@somanidivyansh2007-design](https://github.com/somanidivyansh2007-design) | React 19 + TypeScript Frontend, 3D/GIS UI & Standalone AI Pipeline |
 | **Devin Gupta** | [@devingupta26](https://github.com/devingupta26) | FastAPI Backend, SQLAlchemy/Alembic Schema, Speed-Trap Services, PRD & Architecture Specs |
